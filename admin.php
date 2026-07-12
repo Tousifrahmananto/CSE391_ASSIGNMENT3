@@ -60,8 +60,11 @@ $appointments = $conn->query(
                         <td>
                                 <select name="mechanic_id" required>
                                     <?php $list = mechanics($conn); while ($m = $list->fetch_assoc()): ?>
-                                        <?php $slots = mechanic_slots($conn, (int) $m['id'], $row['appointment_date'], (int) $row['id']); ?>
-                                        <option value="<?= h($m['id']) ?>" <?= ((int) $row['mechanic_id'] === (int) $m['id']) ? 'selected' : '' ?> <?= $slots <= 0 ? 'disabled' : '' ?>>
+                                        <?php
+                                            $slots = mechanic_slots($conn, (int) $m['id'], $row['appointment_date']);
+                                            $can_select = ((int) $row['mechanic_id'] === (int) $m['id']) || mechanic_slots($conn, (int) $m['id'], $row['appointment_date'], (int) $row['id']) > 0;
+                                        ?>
+                                        <option value="<?= h($m['id']) ?>" <?= ((int) $row['mechanic_id'] === (int) $m['id']) ? 'selected' : '' ?> <?= $can_select ? '' : 'disabled' ?>>
                                             <?= h($m['name']) ?> - <?= h($slots) ?> free
                                         </option>
                                     <?php endwhile; ?>
