@@ -29,4 +29,5 @@ Hosting:
 3. Import setup.sql into that database.
 4. Set these environment variables if your host supports them:
    DB_HOST, DB_PORT, DB_USER, DB_PASS, DB_NAME
-5. If your host does not support environment variables, update db.php with the database values from the hosting control panel.
+5. If your host does not support environment variables, copy db.local.example.php to db.local.php and put the database values from the hosting control panel there.
+6. Do not commit db.local.php. It is ignored by Git.
